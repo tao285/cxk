@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2884551906947713589}
   - component: {fileID: 6740614409970925694}
+  - component: {fileID: 4815162342097152001}
   m_Layer: 6
   m_Name: Pistol
   m_TagString: Untagged
@@ -54,6 +55,22 @@ MonoBehaviour:
   weaponUI: {fileID: 1096638905, guid: abc7b85d1e2257a47b9c21b06ee8acf9, type: 3}
   weaponName: Gun_Pistol
   itemCost: 2
+--- !u!114 &4815162342097152001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7724095128735897961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538fd26b423342e494afedeae20442f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  firePoint: {fileID: 3383241224571992720}
+  fireKey: 113
+  damage: 20
+  cooldown: 0.5
 --- !u!1 &8492612437825664821
 GameObject:
   m_ObjectHideFlags: 0

@@ -45,6 +45,19 @@ public class PlayerLogic : MonoBehaviour
 
         activeMoveSpeed = moveSpeed;
 
+        // 给 Pistol 系列武器挂上电磁炮发射器（Q 键发射贯穿光束）
+        // 角色开局自带的枪是内嵌在角色 Prefab 里的，不经过 Pistol.prefab，故在此动态挂载
+        foreach (Gun weapon in availableWeapons)
+        {
+            if (weapon != null && (weapon.weaponName == "Pistol" || weapon.weaponName == "Gun_Pistol"))
+            {
+                if (weapon.GetComponent<RailgunLauncher>() == null)
+                {
+                    weapon.gameObject.AddComponent<RailgunLauncher>();
+                }
+            }
+        }
+
         if (UILogic.Instance != null && availableWeapons.Count > 0)
         {
             UILogic.Instance.currenWeapon.sprite = availableWeapons[currentGun].weaponUI;
