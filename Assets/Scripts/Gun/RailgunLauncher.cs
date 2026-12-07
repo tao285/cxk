@@ -75,9 +75,14 @@ public class RailgunLauncher : MonoBehaviour
         }
 
         GameObject beamObj = new GameObject("RailgunBeam");
+        // 起点对齐枪口
         beamObj.transform.position = firePoint.position;
-        // 继承枪口的旋转（枪口朝向鼠标），光束沿 transform.right 飞行
-        beamObj.transform.rotation = firePoint.rotation;
+        // 固定水平：忽略枪口的上下倾角，只保留左右朝向。
+        // 用 firePoint.right.x 判断朝向，保证光束与子弹方向一致（非左即右）。
+        bool faceRight = firePoint.right.x >= 0f;
+        beamObj.transform.rotation = faceRight
+            ? Quaternion.identity
+            : Quaternion.Euler(0f, 0f, 180f);
 
         RailgunBeam beam = beamObj.AddComponent<RailgunBeam>();
         beam.Init(frames, damage);
