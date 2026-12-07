@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ghost
+  m_Controller: {fileID: 9100000, guid: 40d6c1c3e1e591646a20cfe95a8e5b39, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 02aa56b13b47b734ea2697e1202f2ca6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8aea017ad156b8c46952a7f41674746c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0e210a318f8b4dc4285b09a4f4f3ceb4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 516547b9d9045b04b86d9a69812d0356, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d5370e9ea2a925143a69a15206bfa933, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 891b11a303b8630488b6893ab9d05690, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 492df2cc8839f504da3975b1c663046c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e413592ad09a32242bc60bd3eb4af774, type: 2}

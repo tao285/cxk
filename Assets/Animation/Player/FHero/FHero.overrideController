@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FHero
+  m_Controller: {fileID: 9100000, guid: 19617bcb7773e4548aa139790989a9e6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: bc6502018fd0df14fa538cf4b0bb7982, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a719dfd9e08c8c94fa200683c99746c2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 81e7ddf478fa7874e8e7cdd921fc78b2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6b4e8777adcb18d46aeb9b9949371b5f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ce58572b8f15f2344b6ee657fdc18c92, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4533c63820c48744e873d0342cd08777, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f614c25d6ff84b146b7abaa2787e029f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1f21278e0fcd60b47ba1d783e23e42db, type: 2}
