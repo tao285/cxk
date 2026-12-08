@@ -318,7 +318,7 @@ MonoBehaviour:
       shootCoolTime: 0.5
       itemToShoot: {fileID: 1984209368274290391, guid: a0b0628ead0419f40b91c4fc08c6a4d7, type: 3}
     lastSequenceHealth: 10
-  currentHealth: 30
+  currentHealth: 41
   deathEffect: {fileID: 384488347023925834, guid: b53cf8d2c76c0cb4ea87eb5db649d9b9, type: 3}
   levelExit: {fileID: 5120635442697904813}
 --- !u!95 &89019662
