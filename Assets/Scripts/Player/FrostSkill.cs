@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Tom 专属 Z 技能：冰冻地裂。朝瞄准方向释放冰裂特效，
+/// Tom 专属 Z 技能：冰冻地裂。在鼠标指定的世界坐标处升起冰裂，
 /// 对范围内敌人造成伤害并冰冻。无冷却。序列帧从 Resources 自动加载。
 /// 由 PlayerLogic.Start() 在 Tom 角色上动态挂载。
 /// </summary>
@@ -12,7 +12,6 @@ public class FrostSkill : MonoBehaviour
     public int damage = 20;
     public float radius = 3f;
     public float freezeTime = 2f;
-    public float castDistance = 2f;    // 沿瞄准方向前移的距离（技能落点）
     public float effectScale = 1f;     // 特效缩放
     public float verticalOffset = -0.5f; // 特效垂直偏移（让冰裂贴地）
 
@@ -58,22 +57,16 @@ public class FrostSkill : MonoBehaviour
             return;
         }
 
-        // 计算瞄准方向：与枪口一致（玩家指向鼠标）
-        Vector3 aimDir = Vector3.right;
+        // 把鼠标屏幕坐标转成世界坐标作为落点（相机看向 z=0 平面）
+        Vector3 spawnPos = transform.position;
         if (Camera.main != null)
         {
-            Vector3 screenPoint = Camera.main.WorldToScreenPoint(transform.position);
-            Vector2 offset = new Vector2(Input.mousePosition.x - screenPoint.x, Input.mousePosition.y - screenPoint.y);
-            if (offset.sqrMagnitude > 0.0001f)
-            {
-                aimDir = offset.normalized;
-            }
+            Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            spawnPos = new Vector3(mouseWorld.x, mouseWorld.y, transform.position.z);
         }
+        spawnPos.y += verticalOffset;
 
         GameObject effectObj = new GameObject("FrostEruption");
-        // 落点沿瞄准方向前移，贴地偏移
-        Vector3 spawnPos = transform.position + aimDir * castDistance;
-        spawnPos.y += verticalOffset;
         effectObj.transform.position = spawnPos;
         effectObj.transform.localScale = Vector3.one * effectScale;
 
