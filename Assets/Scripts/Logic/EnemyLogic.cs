@@ -42,6 +42,25 @@ public class EnemyLogic : MonoBehaviour
     public float itemDropPercent;
     public GameObject[] itemsToDrop;
 
+    [Header("冰冻状态")]
+    private float frozenCounter;   // 剩余冰冻时间
+    private Color originalColor;   // 冻结前的颜色，用于恢复
+
+    /// <summary>被冰冻：停止移动和射击，并染成冰蓝色</summary>
+    public void Freeze(float duration)
+    {
+        frozenCounter = Mathf.Max(frozenCounter, duration);
+        if (sp == null)
+        {
+            sp = GetComponentInChildren<SpriteRenderer>();
+        }
+        if (sp != null)
+        {
+            originalColor = sp.color;
+            sp.color = new Color(0.55f, 0.85f, 1f, 1f); // 冰蓝色
+        }
+    }
+
     private void Start()
     {
         rigi = GetComponent<Rigidbody2D>();
@@ -57,6 +76,25 @@ public class EnemyLogic : MonoBehaviour
     }
     private void Update()
     {
+        // 冰冻状态：停止移动和射击，倒计时结束后恢复颜色
+        if (frozenCounter > 0)
+        {
+            frozenCounter -= Time.deltaTime;
+            if (rigi != null)
+            {
+                rigi.velocity = Vector2.zero;
+            }
+            if (ani != null)
+            {
+                ani.SetBool("isMoving", false);
+            }
+            if (frozenCounter <= 0 && sp != null)
+            {
+                sp.color = originalColor;
+            }
+            return;
+        }
+
         MoveDirection();
         if (sp.isVisible&& PlayerLogic.Instance.gameObject.activeInHierarchy)
         {

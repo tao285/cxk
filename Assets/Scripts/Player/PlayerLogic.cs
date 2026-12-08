@@ -58,6 +58,12 @@ public class PlayerLogic : MonoBehaviour
             }
         }
 
+        // Tom 专属 E 技能：冰冻地裂。角色切换时会实例化新 Player，故在此按名字动态挂载
+        if (gameObject.name.Contains("Tom") && GetComponent<FrostSkill>() == null)
+        {
+            gameObject.AddComponent<FrostSkill>();
+        }
+
         if (UILogic.Instance != null && availableWeapons.Count > 0)
         {
             UILogic.Instance.currenWeapon.sprite = availableWeapons[currentGun].weaponUI;

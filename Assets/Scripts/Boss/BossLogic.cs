@@ -20,6 +20,26 @@ public class BossLogic : MonoBehaviour
     public GameObject deathEffect;
     public GameObject levelExit;
 
+    [Header("冰冻状态")]
+    private float frozenCounter;   // 剩余冰冻时间
+    private SpriteRenderer sp;     // 用于冻结染色
+    private Color originalColor;
+
+    /// <summary>被冰冻：停止移动和射击，并染成冰蓝色</summary>
+    public void Freeze(float duration)
+    {
+        frozenCounter = Mathf.Max(frozenCounter, duration);
+        if (sp == null)
+        {
+            sp = GetComponentInChildren<SpriteRenderer>();
+        }
+        if (sp != null)
+        {
+            originalColor = sp.color;
+            sp.color = new Color(0.55f, 0.85f, 1f, 1f);
+        }
+    }
+
   
 
     private void Start()
@@ -34,6 +54,21 @@ public class BossLogic : MonoBehaviour
     }
     private void Update()
     {
+        // 冰冻状态：停止移动和射击，倒计时结束后恢复颜色
+        if (frozenCounter > 0)
+        {
+            frozenCounter -= Time.deltaTime;
+            if (rigi != null)
+            {
+                rigi.velocity = Vector2.zero;
+            }
+            if (frozenCounter <= 0 && sp != null)
+            {
+                sp.color = originalColor;
+            }
+            return;
+        }
+
         MoveDirection();
         if (actionCounter > 0)//事件正在发生
         {
