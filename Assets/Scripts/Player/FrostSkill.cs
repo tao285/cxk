@@ -1,23 +1,21 @@
 using UnityEngine;
 
 /// <summary>
-/// Tom 专属 E 技能：冰冻地裂。在玩家周围生成冰裂特效，
-/// 对范围内敌人造成伤害并冰冻。序列帧从 Resources 自动加载。
+/// Tom 专属 Z 技能：冰冻地裂。在玩家周围生成冰裂特效，
+/// 对范围内敌人造成伤害并冰冻。无冷却。序列帧从 Resources 自动加载。
 /// 由 PlayerLogic.Start() 在 Tom 角色上动态挂载。
 /// </summary>
 public class FrostSkill : MonoBehaviour
 {
     [Header("技能设置")]
-    public KeyCode skillKey = KeyCode.E;
+    public KeyCode skillKey = KeyCode.Z;
     public int damage = 10;
     public float radius = 3f;
     public float freezeTime = 2f;
-    public float cooldown = 6f;        // 冷却时间（秒）
     public float effectScale = 1f;     // 特效缩放
     public float verticalOffset = -0.5f; // 特效相对玩家的垂直偏移（让冰裂贴地）
 
     private Sprite[] frames;
-    private float cooldownTimer;
 
     private void Start()
     {
@@ -35,11 +33,6 @@ public class FrostSkill : MonoBehaviour
 
     private void Update()
     {
-        if (cooldownTimer > 0)
-        {
-            cooldownTimer -= Time.deltaTime;
-        }
-
         // 暂停或角色不可移动时不响应
         if (LevelManager.Instance == null || PlayerLogic.Instance == null)
         {
@@ -50,10 +43,10 @@ public class FrostSkill : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(skillKey) && cooldownTimer <= 0)
+        // 无冷却：每次按下 Z 都释放
+        if (Input.GetKeyDown(skillKey))
         {
             Cast();
-            cooldownTimer = cooldown;
         }
     }
 
