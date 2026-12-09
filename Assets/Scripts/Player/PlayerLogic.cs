@@ -12,6 +12,8 @@ public class PlayerLogic : MonoBehaviour
     private Vector3 screenPoint;
     public float moveSpeed;
     private float activeMoveSpeed;//真正的运动速度
+    private float baseMoveSpeed;  // 未经 B 键强化的原始移速
+    private static bool powerBuffOn = false; // B 键强化状态，跨角色切换保留
     public bool canMove;
 
     private Rigidbody2D rigi;
@@ -43,7 +45,11 @@ public class PlayerLogic : MonoBehaviour
         rigi = GetComponent<Rigidbody2D>();
         ani = GetComponent<Animator>();
 
+        baseMoveSpeed = moveSpeed;
         activeMoveSpeed = moveSpeed;
+
+        // B 键强化状态是静态的，切换角色后新 Player 需重新应用一次
+        ApplyPowerBuff();
 
         // 给 Pistol 系列武器挂上电磁炮发射器（Q 键发射贯穿光束）
         // 角色开局自带的枪是内嵌在角色 Prefab 里的，不经过 Pistol.prefab，故在此动态挂载
@@ -129,6 +135,12 @@ public class PlayerLogic : MonoBehaviour
                 Dash();
             }
 
+            // B 键强化：切换 无敌 + 移速 +10
+            if (Input.GetKeyDown(KeyCode.B))
+            {
+                TogglePowerBuff();
+            }
+
             //切换武器的调用
             if (Input.GetKeyDown(KeyCode.Tab))
             {
@@ -185,6 +197,26 @@ public class PlayerLogic : MonoBehaviour
             PlayerHealthManager.Instance.MakeInvincible(dashInvincibility);
         }
 
+    }
+
+    // B 键强化：切换 无敌 + 移速 +10
+    private void TogglePowerBuff()
+    {
+        powerBuffOn = !powerBuffOn;
+        ApplyPowerBuff();
+    }
+
+    // 把强化状态应用到移速与无敌。以 baseMoveSpeed 为基准计算，避免重复按键叠加。
+    // 冲刺结束时会把 activeMoveSpeed 重置为 moveSpeed，因此强化移速会自动保留。
+    private void ApplyPowerBuff()
+    {
+        moveSpeed = baseMoveSpeed + (powerBuffOn ? 10f : 0f);
+        activeMoveSpeed = moveSpeed;
+
+        if (PlayerHealthManager.Instance != null)
+        {
+            PlayerHealthManager.Instance.SetGodMode(powerBuffOn);
+        }
     }
 
     public void SwitchWeapon()

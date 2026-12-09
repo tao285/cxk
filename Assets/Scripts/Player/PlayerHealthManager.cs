@@ -12,6 +12,9 @@ public class PlayerHealthManager : Singleton<PlayerHealthManager>
     private float invincCounter;
     public float invincTimeLength = 1.0f;
 
+    // B 键强化：开启后永久无敌（直到再次按 B 关闭）
+    public bool godMode = false;
+
 
     protected override void Awake()
     {
@@ -32,7 +35,7 @@ public class PlayerHealthManager : Singleton<PlayerHealthManager>
         if (invincCounter > 0)
         {
             invincCounter -= Time.deltaTime;
-            if (invincCounter <= 0 && PlayerLogic.Instance != null)
+            if (invincCounter <= 0 && PlayerLogic.Instance != null && !godMode)
             {
                 PlayerLogic.Instance.spriteR.color = new Color(PlayerLogic.Instance.spriteR.color.r, PlayerLogic.Instance.spriteR.color.g, PlayerLogic.Instance.spriteR.color.b, 1);
             }
@@ -40,7 +43,12 @@ public class PlayerHealthManager : Singleton<PlayerHealthManager>
         }
     }
     public void TakeDamage(int damage)
-    {       
+    {
+        // B 键强化期间完全免伤
+        if (godMode)
+        {
+            return;
+        }
 
         if (invincCounter <= 0)
         {
@@ -71,6 +79,18 @@ public class PlayerHealthManager : Singleton<PlayerHealthManager>
     {
         invincCounter = length;
         PlayerLogic.Instance.spriteR.color = new Color(PlayerLogic.Instance.spriteR.color.r, PlayerLogic.Instance.spriteR.color.g, PlayerLogic.Instance.spriteR.color.b, .5f);
+    }
+
+    // B 键强化开关：同时维护免伤标记与半透明提示
+    public void SetGodMode(bool on)
+    {
+        godMode = on;
+        if (PlayerLogic.Instance != null && PlayerLogic.Instance.spriteR != null)
+        {
+            Color c = PlayerLogic.Instance.spriteR.color;
+            c.a = on ? 0.5f : 1f;
+            PlayerLogic.Instance.spriteR.color = c;
+        }
     }
 
     public void HealPlayer(int amount)//治疗玩家
