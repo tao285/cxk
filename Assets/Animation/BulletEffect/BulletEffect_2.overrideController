@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BulletEffect_2
+  m_Controller: {fileID: 9100000, guid: 86abf6bfd7c63fc4caa34cc38c268561, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 69fe9e137eaadf5499e4bf5beb67586f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7a524e1ff623d00498374bd3698060ab, type: 2}

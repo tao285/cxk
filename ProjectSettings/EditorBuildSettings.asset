@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: ab24877d738bbac41b7445fd47787313
+  - enabled: 1
+    path: Assets/Scenes/CharacterSelect.unity
+    guid: 559a1b9fa55cf47439e917a6ef2a6638
+  - enabled: 1
+    path: Assets/Scenes/TestScene 1.unity
+    guid: 55ac07d2d877fc846af96e0cff7c9a8a
+  - enabled: 1
+    path: Assets/Scenes/TestScene 2.unity
+    guid: 259d6fdb3e3da4440848e037eb3ff729
+  - enabled: 1
+    path: Assets/Scenes/BossScene.unity
+    guid: 30079bac14401ad42886527cfe44148d
+  - enabled: 1
+    path: Assets/Scenes/Victory.unity
+    guid: 237f8301a27cc0b42ae4f235ed199c11
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
